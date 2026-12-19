@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadiza Aboubakar — Aspiring Data Analyst</title>
+<meta name="description" content="Hadiza Aboubakar — Aspiring Data Analyst & Future Digital Transformation Consultant. Excel, data visualization, dashboard design, and analytics.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ===================== TOKENS ===================== */
+  :root{
+    --ink:#14201b;
+    --ink-soft:#3c4a44;
+    --paper:#F7F5F0;
+    --paper-dim:#EFEBE2;
+    --panel:#ffffff;
+    --emerald-900:#0B3D2E;
+    --emerald-700:#12533c;
+    --emerald-600:#1B6E4A;
+    --emerald-500:#2E9E6B;
+    --emerald-200:#cfe9da;
+    --emerald-100:#e7f3ec;
+    --gold:#C9A227;
+    --line:#dcdbd2;
+    --line-dark:#1c3a30;
+    --shadow:0 1px 2px rgba(11,61,46,.06), 0 8px 24px -8px rgba(11,61,46,.10);
+    --shadow-lg:0 20px 50px -20px rgba(11,61,46,.35);
+    --radius:14px;
+    --maxw:1180px;
+    --display:'Space Grotesk', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+  }
+
+  body{
+    font-family:var(--body);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  section{position:relative;}
+
+  :focus-visible{outline:2.5px solid var(--emerald-500); outline-offset:3px; border-radius:4px;}
+
+  /* ===================== EYEBROW / LABEL SYSTEM ===================== */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--emerald-600);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+    font-weight:500;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px;height:7px;
+    background:var(--emerald-500);
+    border-radius:1px;
+    display:inline-block;
+    transform:rotate(45deg);
+  }
+
+  h1,h2,h3,h4{font-family:var(--display); font-weight:600; color:var(--ink); letter-spacing:-.01em;}
+
+  .section-head{max-width:640px; margin-bottom:52px;}
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.6rem); line-height:1.12; margin-bottom:14px;}
+  .section-head p{color:var(--ink-soft); font-size:1.05rem;}
+
+  .section-pad{padding:108px 0;}
+  @media (max-width:768px){ .section-pad{padding:72px 0;} }
+
+  /* ===================== NAV ===================== */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    background:rgba(247,245,240,.78);
+    backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  header.scrolled{border-bottom-color:var(--line); background:rgba(247,245,240,.94);}
+  nav{
+    max-width:var(--maxw); margin:0 auto; padding:0 28px;
+    height:72px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--display); font-weight:700; font-size:1.05rem;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .mark{
+    width:30px;height:30px;border-radius:7px;
+    background:var(--emerald-600);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:var(--mono); font-size:.75rem; font-weight:600;
+    box-shadow:var(--shadow);
+  }
+  .nav-links{display:flex; gap:34px; align-items:center;}
+  .nav-links a{
+    font-size:.92rem; font-weight:500; color:var(--ink-soft);
+    position:relative; padding:4px 0;
+    transition:color .2s ease;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:-3px; height:2px; width:0%;
+    background:var(--emerald-500); transition:width .25s ease;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--emerald-600); color:#fff !important; padding:9px 18px;
+    border-radius:8px; font-size:.88rem !important; font-weight:600 !important;
+    box-shadow:var(--shadow);
+  }
+  .nav-cta::after{display:none;}
+  .nav-cta:hover{background:var(--emerald-700); color:#fff !important;}
+
+  .nav-toggle{display:none; flex-direction:column; gap:5px; width:32px; height:32px; align-items:center; justify-content:center;}
+  .nav-toggle span{width:20px;height:2px;background:var(--ink); transition:.25s;}
+
+  @media (max-width:860px){
+    .nav-links{
+      position:fixed; top:72px; left:0; right:0; background:var(--paper);
+      flex-direction:column; align-items:flex-start; gap:0;
+      border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden; transition:max-height .3s ease;
+    }
+    .nav-links.open{max-height:360px;}
+    .nav-links li{width:100%;}
+    .nav-links a{display:block; padding:16px 28px; width:100%;}
+    .nav-links a::after{display:none;}
+    .nav-cta{margin:8px 28px 16px;}
+    .nav-toggle{display:flex;}
+  }
+
+  /* ===================== HERO ===================== */
+  .hero{
+    padding:172px 0 110px;
+    background:
+      radial-gradient(820px 420px at 88% -8%, var(--emerald-100), transparent 60%),
+      var(--paper);
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr .95fr; gap:64px; align-items:center;
+  }
+  .hero-kicker{
+    font-family:var(--mono); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--emerald-600); font-weight:500; margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .hero-kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--emerald-500); box-shadow:0 0 0 4px var(--emerald-100); animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px var(--emerald-100);} 50%{box-shadow:0 0 0 7px var(--emerald-100);}}
+
+  .hero h1{
+    font-size:clamp(2.5rem, 5vw, 3.75rem); line-height:1.04; letter-spacing:-.02em;
+    margin-bottom:20px;
+  }
+  .hero h1 .accent{
+    color:var(--emerald-600);
+    position:relative;
+  }
+  .hero-role{
+    font-family:var(--display); font-size:clamp(1.05rem,1.6vw,1.3rem); font-weight:500;
+    color:var(--ink-soft); margin-bottom:22px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+  }
+  .hero-role .sep{color:var(--line); font-weight:400;}
+  .hero p.lead{
+    font-size:1.08rem; color:var(--ink-soft); max-width:520px; margin-bottom:36px;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:46px;}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:14px 26px; border-radius:9px; font-weight:600; font-size:.94rem;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary{background:var(--emerald-600); color:#fff; box-shadow:var(--shadow);}
+  .btn-primary:hover{background:var(--emerald-700); transform:translateY(-2px); box-shadow:var(--shadow-lg);}
+  .btn-ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line); }
+  .btn-ghost:hover{border-color:var(--emerald-500); transform:translateY(-2px); background:var(--panel);}
+  .btn svg{width:16px;height:16px; transition:transform .2s ease;}
+  .btn-primary:hover svg{transform:translateX(3px);}
+
+  .hero-stats{display:flex; gap:36px; flex-wrap:wrap;}
+  .hero-stat-num{font-family:var(--mono); font-size:1.5rem; font-weight:600; color:var(--emerald-700);}
+  .hero-stat-label{font-size:.8rem; color:var(--ink-soft); margin-top:2px;}
+
+  /* hero dashboard panel — the signature element */
+  .dash{
+    background:var(--emerald-900);
+    border-radius:18px;
+    padding:22px;
+    box-shadow:var(--shadow-lg);
+    position:relative;
+    isolation:isolate;
+  }
+  .dash::before{
+    content:'';
+    position:absolute; inset:0; border-radius:18px;
+    background:radial-gradient(420px 240px at 100% 0%, rgba(46,158,107,.25), transparent 60%);
+    pointer-events:none;
+  }
+  .dash-topbar{display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;}
+  .dash-dots{display:flex; gap:6px;}
+  .dash-dots span{width:8px;height:8px;border-radius:50%; background:rgba(255,255,255,.18);}
+  .dash-title{font-family:var(--mono); font-size:.72rem; color:rgba(255,255,255,.55); letter-spacing:.06em;}
+
+  .dash-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;}
+  .dash-card{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:11px;
+    padding:16px;
+  }
+  .dash-card-label{font-family:var(--mono); font-size:.66rem; color:rgba(255,255,255,.5); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;}
+  .dash-card-num{font-family:var(--mono); font-size:1.5rem; font-weight:600; color:#fff; display:flex; align-items:baseline; gap:6px;}
+  .dash-card-num small{font-size:.78rem; font-weight:500; color:var(--emerald-500);}
+  .dash-bars{display:flex; align-items:flex-end; gap:4px; height:34px; margin-top:10px;}
+  .dash-bars i{
+    flex:1; background:var(--emerald-500); border-radius:2px; opacity:.85;
+    animation:rise 1.4s cubic-bezier(.2,.7,.2,1) backwards;
+    transform-origin:bottom;
+  }
+  @keyframes rise{from{transform:scaleY(0);} to{transform:scaleY(1);}}
+
+  .dash-wide{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:11px; padding:16px; margin-bottom:12px;
+  }
+  .dash-wide-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;}
+  .sparkline{width:100%; height:54px; display:block;}
+
+  .dash-rows{display:flex; flex-direction:column; gap:9px;}
+  .dash-row{display:flex; align-items:center; gap:10px;}
+  .dash-row-label{font-family:var(--mono); font-size:.68rem; color:rgba(255,255,255,.55); width:64px; flex-shrink:0;}
+  .dash-row-track{flex:1; height:6px; background:rgba(255,255,255,.08); border-radius:3px; overflow:hidden;}
+  .dash-row-fill{height:100%; background:linear-gradient(90deg, var(--emerald-500), #6fd9a5); border-radius:3px; width:0%; transition:width 1.4s cubic-bezier(.2,.7,.2,1);}
+  .dash-row-pct{font-family:var(--mono); font-size:.68rem; color:rgba(255,255,255,.7); width:34px; text-align:right;}
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr; gap:54px;}
+    .hero{padding:148px 0 80px;}
+    .dash{max-width:480px;}
+  }
+
+  /* ===================== DATA-TILE MOTIF ===================== */
+  .tile{
+    position:relative;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .tile::before{
+    content:'';
+    position:absolute; top:0; left:0; width:14px; height:14px;
+    border-top:2px solid var(--emerald-500); border-left:2px solid var(--emerald-500);
+    border-radius:var(--radius) 0 0 0;
+    opacity:.9;
+  }
+  .tile:hover{transform:translateY(-5px); box-shadow:var(--shadow-lg); border-color:var(--emerald-200);}
+
+  /* ===================== ABOUT ===================== */
+  .about{background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .about-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:64px; align-items:start;}
+  .about-visual{
+    aspect-ratio:4/5; border-radius:var(--radius);
+    background:linear-gradient(160deg, var(--emerald-700), var(--emerald-900));
+    position:relative; overflow:hidden;
+    display:flex; align-items:flex-end; padding:24px;
+    box-shadow:var(--shadow);
+  }
+  .about-visual::after{
+    content:'';
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size:28px 28px;
+  }
+  .about-visual .ph{
+    position:relative; z-index:2; color:#fff;
+  }
+  .about-visual .ph-tag{
+    font-family:var(--mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase;
+    color:rgba(255,255,255,.6); display:block; margin-bottom:6px;
+  }
+  .about-visual .ph-name{font-family:var(--display); font-size:1.3rem; font-weight:600;}
+  .photo-placeholder-icon{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-58%);
+    width:88px; height:88px; opacity:.18; z-index:1;
+  }
+
+  .about-body p{color:var(--ink-soft); margin-bottom:18px; font-size:1.04rem;}
+  .about-body p:last-child{margin-bottom:0;}
+  .about-quote{
+    margin-top:30px; padding:20px 22px; border-left:3px solid var(--emerald-500);
+    background:var(--emerald-100); border-radius:0 10px 10px 0;
+    font-family:var(--display); font-size:1.05rem; color:var(--emerald-900); font-weight:500;
+  }
+
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;} .about-visual{max-width:280px; margin:0 auto;} }
+
+  /* ===================== SKILLS ===================== */
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:16px;
+  }
+  .skill-tile{padding:22px 20px;}
+  .skill-tile-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;}
+  .skill-icon{
+    width:38px;height:38px; border-radius:9px; background:var(--emerald-100);
+    display:flex; align-items:center; justify-content:center; color:var(--emerald-700);
+  }
+  .skill-icon svg{width:19px;height:19px;}
+  .badge-learning{
+    font-family:var(--mono); font-size:.62rem; letter-spacing:.05em; text-transform:uppercase;
+    color:#7a5e09; background:#FBF1D6; border:1px solid #ecd99a;
+    padding:3px 8px; border-radius:5px; font-weight:600; white-space:nowrap;
+  }
+  .skill-name{font-family:var(--display); font-size:1.04rem; font-weight:600; margin-bottom:6px;}
+  .skill-bar-track{height:5px; background:var(--paper-dim); border-radius:3px; overflow:hidden; margin-top:12px;}
+  .skill-bar-fill{height:100%; border-radius:3px; background:var(--emerald-500); width:0%; transition:width 1.2s cubic-bezier(.2,.7,.2,1);}
+  .skill-bar-fill.learning{background:var(--gold);}
+
+  /* ===================== PROJECTS ===================== */
+  .projects-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(330px,1fr)); gap:24px;}
+  .project-card{overflow:hidden; display:flex; flex-direction:column;}
+  .project-shot{
+    aspect-ratio:16/10; background:var(--emerald-900); position:relative; overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .project-shot .grid-bg{
+    position:absolute; inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  .project-shot .ph-label{
+    position:relative; z-index:2; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:rgba(255,255,255,.7);
+  }
+  .project-shot .ph-label svg{width:34px;height:34px; opacity:.7;}
+  .project-shot .ph-label span{font-family:var(--mono); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase;}
+  .project-status{
+    position:absolute; top:12px; right:12px; z-index:3;
+    font-family:var(--mono); font-size:.62rem; letter-spacing:.05em; text-transform:uppercase;
+    padding:4px 9px; border-radius:5px; font-weight:600;
+  }
+  .status-done{background:var(--emerald-500); color:#06241a;}
+  .status-progress{background:var(--gold); color:#3a2e06;}
+  .status-planned{background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.25);}
+
+  .project-body{padding:24px; display:flex; flex-direction:column; flex:1;}
+  .project-title{font-family:var(--display); font-size:1.18rem; font-weight:600; margin-bottom:9px;}
+  .project-desc{color:var(--ink-soft); font-size:.94rem; margin-bottom:16px; flex:1;}
+  .project-tags{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:18px;}
+  .project-tags span{
+    font-family:var(--mono); font-size:.68rem; background:var(--emerald-100); color:var(--emerald-700);
+    padding:4px 9px; border-radius:5px; font-weight:500;
+  }
+  .project-links{display:flex; gap:10px; padding-top:16px; border-top:1px solid var(--line);}
+  .project-links a{
+    display:flex; align-items:center; gap:6px; font-size:.85rem; font-weight:600; color:var(--ink-soft);
+    transition:color .2s ease;
+  }
+  .project-links a:hover{color:var(--emerald-600);}
+  .project-links svg{width:15px;height:15px;}
+  .project-links .disabled{color:#b7b3a6; cursor:default; pointer-events:none;}
+
+  /* ===================== LEARNING JOURNEY ===================== */
+  .journey{background:var(--emerald-900); color:#fff;}
+  .journey .section-head h2{color:#fff;}
+  .journey .section-head p{color:rgba(255,255,255,.65);}
+  .journey .eyebrow{color:var(--emerald-500);}
+  .journey .eyebrow::before{background:var(--emerald-500);}
+
+  .track{position:relative; padding-left:2px;}
+  .track-line{
+    position:absolute; left:21px; top:8px; bottom:8px; width:2px;
+    background:rgba(255,255,255,.12);
+  }
+  .track-item{display:grid; grid-template-columns:44px 1fr; gap:20px; position:relative; padding-bottom:34px;}
+  .track-item:last-child{padding-bottom:0;}
+  .track-node{
+    width:44px;height:44px; border-radius:50%; background:rgba(255,255,255,.06);
+    border:1.5px solid rgba(255,255,255,.18);
+    display:flex; align-items:center; justify-content:center; z-index:2;
+    font-family:var(--mono); font-size:.92rem; color:var(--emerald-500); flex-shrink:0;
+  }
+  .track-item.active .track-node{background:var(--emerald-500); border-color:var(--emerald-500); color:var(--emerald-900);}
+  .track-card{
+    background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.1);
+    border-radius:12px; padding:18px 20px;
+    display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .track-card-name{font-family:var(--display); font-weight:600; font-size:1.05rem; margin-bottom:4px;}
+  .track-card-desc{font-size:.86rem; color:rgba(255,255,255,.55);}
+  .track-pct-wrap{display:flex; align-items:center; gap:10px; min-width:140px;}
+  .track-track{flex:1; height:6px; background:rgba(255,255,255,.1); border-radius:3px; overflow:hidden;}
+  .track-fill{height:100%; background:var(--emerald-500); border-radius:3px; width:0%; transition:width 1.3s cubic-bezier(.2,.7,.2,1);}
+  .track-num{font-family:var(--mono); font-size:.8rem; color:rgba(255,255,255,.8); width:36px; text-align:right;}
+
+  /* ===================== EXPERIENCE / CONTENT CREATION ===================== */
+  .experience-card{
+    display:grid; grid-template-columns:.9fr 1.1fr; gap:0; overflow:hidden;
+  }
+  .exp-visual{
+    background:linear-gradient(150deg, var(--emerald-600), var(--emerald-900));
+    padding:38px; display:flex; flex-direction:column; justify-content:space-between; color:#fff; position:relative; overflow:hidden;
+  }
+  .exp-visual::after{
+    content:'';
+    position:absolute; right:-40px; top:-40px; width:200px; height:200px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,.08), transparent 70%);
+  }
+  .exp-platform{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:.78rem; letter-spacing:.05em;}
+  .exp-platform .dot2{width:7px;height:7px;border-radius:50%; background:var(--emerald-500);}
+  .exp-handle{font-family:var(--display); font-size:1.6rem; font-weight:700; margin-top:14px;}
+  .exp-stats{display:flex; gap:24px; margin-top:30px;}
+  .exp-stat-num{font-family:var(--mono); font-size:1.3rem; font-weight:600;}
+  .exp-stat-label{font-size:.74rem; color:rgba(255,255,255,.6); margin-top:2px;}
+
+  .exp-body{padding:38px; display:flex; flex-direction:column; justify-content:center;}
+  .exp-body h3{font-size:1.4rem; margin-bottom:14px;}
+  .exp-body p{color:var(--ink-soft); margin-bottom:16px;}
+  .exp-topics{display:flex; flex-wrap:wrap; gap:9px; margin-top:6px;}
+  .exp-topics span{
+    font-size:.82rem; font-weight:500; background:var(--paper-dim); padding:6px 13px; border-radius:20px; color:var(--ink-soft);
+  }
+
+  @media (max-width:860px){ .experience-card{grid-template-columns:1fr;} }
+
+  /* ===================== CONTACT ===================== */
+  .contact{background:var(--panel); border-top:1px solid var(--line);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .contact-card{
+    padding:30px; display:flex; flex-direction:column; gap:16px;
+  }
+  .contact-icon{
+    width:46px;height:46px; border-radius:11px; background:var(--emerald-100); color:var(--emerald-700);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .contact-icon svg{width:22px;height:22px;}
+  .contact-card h4{font-size:1.08rem; margin-bottom:4px;}
+  .contact-card p{font-size:.88rem; color:var(--ink-soft);}
+  .contact-card .go{
+    margin-top:auto; font-size:.88rem; font-weight:600; color:var(--emerald-600);
+    display:flex; align-items:center; gap:6px;
+  }
+  .contact-card .go svg{width:14px;height:14px; transition:transform .2s ease;}
+  .contact-card:hover .go svg{transform:translateX(3px);}
+  .contact-wide{grid-column:1/-1;}
+
+  @media (max-width:700px){ .contact-grid{grid-template-columns:1fr;} }
+
+  /* ===================== FOOTER ===================== */
+  footer{background:var(--emerald-900); color:rgba(255,255,255,.6); padding:40px 0;}
+  .footer-grid{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  .footer-logo{font-family:var(--display); font-weight:700; color:#fff; font-size:1rem;}
+  .footer-links{display:flex; gap:22px; flex-wrap:wrap;}
+  .footer-links a{font-size:.86rem; transition:color .2s ease;}
+  .footer-links a:hover{color:#fff;}
+  .footer-meta{font-family:var(--mono); font-size:.74rem; color:rgba(255,255,255,.4);}
+
+  /* ===================== REVEAL ON SCROLL ===================== */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .reveal-stagger > *{opacity:0; transform:translateY(18px); transition:opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1);}
+  .reveal-stagger.in > *{opacity:1; transform:translateY(0);}
+
+  /* back to top */
+  .totop{
+    position:fixed; bottom:26px; right:26px; width:44px; height:44px; border-radius:50%;
+    background:var(--emerald-600); color:#fff; display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow-lg); opacity:0; transform:translateY(10px); pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease, background .2s ease; z-index:900;
+  }
+  .totop.show{opacity:1; transform:translateY(0); pointer-events:auto;}
+  .totop:hover{background:var(--emerald-700);}
+  .totop svg{width:18px;height:18px;}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav>
+    <a href="#hero" class="logo"><span class="mark">HA</span> Hadiza Aboubakar</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#journey">Learning</a></li>
+      <li><a href="#experience">Content</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-kicker"><span class="dot"></span> Open to internship &amp; entry-level opportunities</div>
+      <h1>Hadiza <span class="accent">Aboubakar</span></h1>
+      <div class="hero-role">
+        <span>Aspiring Data Analyst</span>
+        <span class="sep">/</span>
+        <span>Future Digital Transformation Consultant</span>
+      </div>
+      <p class="lead">I turn raw, messy data into insights people can actually act on. Currently building hands-on experience through Excel dashboards, data cleaning, and visualization projects — with SQL, Power BI, and Python in active progress.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">
+          View Projects
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">5</div>
+          <div class="hero-stat-label">Hands-on projects</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">4</div>
+          <div class="hero-stat-label">Tools in active learning</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">FR</div>
+          <div class="hero-stat-label">Bilingual tech content</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash reveal" aria-hidden="true">
+      <div class="dash-topbar">
+        <div class="dash-dots"><span></span><span></span><span></span></div>
+        <div class="dash-title">SALES_DASHBOARD.XLSX</div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-label">Revenue Q4</div>
+          <div class="dash-card-num">$184k <small>▲ 12%</small></div>
+          <div class="dash-bars" id="barsA"></div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-label">Satisfaction</div>
+          <div class="dash-card-num">4.6 <small>/ 5.0</small></div>
+          <div class="dash-bars" id="barsB"></div>
+        </div>
+      </div>
+      <div class="dash-wide">
+        <div class="dash-wide-head">
+          <div class="dash-card-label" style="margin-bottom:0;">Monthly Trend</div>
+          <div class="dash-card-label" style="margin-bottom:0;color:rgba(255,255,255,.5);">12 MO</div>
+        </div>
+        <svg class="sparkline" viewBox="0 0 300 54" preserveAspectRatio="none">
+          <polyline id="sparkLine" points="" fill="none" stroke="#2E9E6B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <polygon id="sparkFill" points="" fill="rgba(46,158,107,0.16)" stroke="none"/>
+        </svg>
+      </div>
+      <div class="dash-rows">
+        <div class="dash-row">
+          <span class="dash-row-label">Excel</span>
+          <div class="dash-row-track"><div class="dash-row-fill" data-pct="85"></div></div>
+          <span class="dash-row-pct">85%</span>
+        </div>
+        <div class="dash-row">
+          <span class="dash-row-label">SQL</span>
+          <div class="dash-row-track"><div class="dash-row-fill" data-pct="40"></div></div>
+          <span class="dash-row-pct">40%</span>
+        </div>
+        <div class="dash-row">
+          <span class="dash-row-label">Power BI</span>
+          <div class="dash-row-track"><div class="dash-row-fill" data-pct="35"></div></div>
+          <span class="dash-row-pct">35%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about section-pad" id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual reveal">
+      <svg class="photo-placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4">
+        <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+      </svg>
+      <div class="ph">
+        <span class="ph-tag">Profile photo — placeholder</span>
+        <span class="ph-name">Hadiza Aboubakar</span>
+      </div>
+    </div>
+    <div class="about-body">
+      <div class="eyebrow">About me</div>
+      <h2 style="font-size:clamp(1.8rem,3vw,2.3rem); margin-bottom:22px; line-height:1.15;">From curiosity about numbers to a structured path into data.</h2>
+      <p>I am an aspiring Data Analyst passionate about transforming raw data into meaningful insights that support better decision-making. I'm currently building hands-on experience through practical projects in Excel, data visualization, dashboard design, and analytics.</p>
+      <p>My long-term goal is to become a Data Analyst and, eventually, a Digital Transformation Consultant — helping organizations leverage data, technology, and innovation to improve business performance and drive sustainable growth.</p>
+      <p>I'm continuously learning and developing my skills in data analytics, business intelligence, and emerging technologies, while documenting the journey publicly through bilingual tech content.</p>
+      <div class="about-quote">"I learn best by building in public — every dashboard, every dataset cleaned, every concept explained to someone else, sharpens my own understanding."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section-pad" id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Technical skills</div>
+      <h2>Tools I use, and tools I'm building toward.</h2>
+      <p>A mix of practical proficiency and active, in-progress learning — shown honestly rather than overstated.</p>
+    </div>
+
+    <div class="skills-grid reveal-stagger" id="skillsGrid">
+      <!-- generated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section-pad" id="projects" style="background:var(--paper-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Featured projects</div>
+      <h2>Practical work, not theory.</h2>
+      <p>Each project reflects a real skill I've practiced or am actively building — from cleaned datasets to dashboards designed for decision-making.</p>
+    </div>
+
+    <div class="projects-grid reveal-stagger" id="projectsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ LEARNING JOURNEY ============ -->
+<section class="section-pad journey" id="journey">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Learning journey</div>
+      <h2>Where I am today, and where I'm headed.</h2>
+      <p>I believe in showing real progress, not pretending to be further along than I am.</p>
+    </div>
+
+    <div class="track reveal-stagger" id="trackList">
+      <div class="track-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE / CONTENT CREATION ============ -->
+<section class="section-pad" id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Additional experience</div>
+      <h2>AI &amp; Tech Content Creator (French)</h2>
+      <p>Building data literacy beyond the dashboard — for a French-speaking audience.</p>
+    </div>
+
+    <div class="experience-card tile reveal">
+      <div class="exp-visual">
+        <div>
+          <div class="exp-platform"><span class="dot2"></span> TIKTOK · FRANÇAIS</div>
+          <div class="exp-handle">@hadizabk1</div>
+        </div>
+        <div class="exp-stats">
+          <div>
+            <div class="exp-stat-num">45s</div>
+            <div class="exp-stat-label">avg. format</div>
+          </div>
+          <div>
+            <div class="exp-stat-num">FR</div>
+            <div class="exp-stat-label">native language</div>
+          </div>
+          <div>
+            <div class="exp-stat-num">∞</div>
+            <div class="exp-stat-label">concepts to simplify</div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-body">
+        <h3>Making AI and tech genuinely understandable.</h3>
+        <p>I create educational content in French focused on Artificial Intelligence, Technology, Digital Skills, Digital Transformation, and Career Development in Tech.</p>
+        <p>My goal is to make complex technological concepts easier to understand and more accessible to French-speaking audiences — translating the same clarity I bring to a dataset into the way I explain a tool or an idea.</p>
+        <div class="exp-topics">
+          <span>Artificial Intelligence</span>
+          <span>Digital Skills</span>
+          <span>Digital Transformation</span>
+          <span>Tech Career Development</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section-pad contact" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Get in touch</div>
+      <h2>Let's talk data, opportunities, or collaboration.</h2>
+      <p>Open to internships, entry-level analyst roles, and project collaboration. I usually reply within a day or two.</p>
+    </div>
+
+    <div class="contact-grid reveal-stagger">
+      <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener" class="contact-card tile">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </div>
+        <h4>LinkedIn</h4>
+        <p>Professional updates, project posts, and career journey.</p>
+        <span class="go">Connect with me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a href="https://github.com/your-username" target="_blank" rel="noopener" class="contact-card tile">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.93.85.09-.66.34-1.12.62-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5.01 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.81-4.58 5.06.36.32.68.95.68 1.92 0 1.39-.01 2.51-.01 2.85 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+        </div>
+        <h4>GitHub</h4>
+        <p>Project files, notebooks, and dashboard source work.</p>
+        <span class="go">View repositories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <div class="contact-card tile contact-wide" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+        <div style="display:flex; align-items:center; gap:16px;">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l9 7 9-7"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+          </div>
+          <div>
+            <h4 style="margin-bottom:2px;">Email</h4>
+            <p id="emailText" style="font-family:var(--mono); font-size:.92rem;">hadiza.aboubakar@example.com</p>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="copyEmailBtn" style="padding:11px 20px;">
+          <span id="copyLabel">Copy email</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-logo">Hadiza Aboubakar</div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Learning</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-meta">© 2026 — Built with intent, one dataset at a time.</div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- NAV: scroll state + mobile toggle ---------- */
+  const header = document.getElementById('siteHeader');
+  const navLinks = document.getElementById('navLinks');
+  const navToggle = document.getElementById('navToggle');
+  const toTopBtn = document.getElementById('toTop');
+
+  function onScroll(){
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 8);
+    toTopBtn.classList.toggle('show', y > 600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded','false');
+  }));
+
+  toTopBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  /* ---------- DATA: skills ---------- */
+  const ICONS = {
+    excel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>',
+    clean: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l5 5-7 7a2.8 2.8 0 0 0 4 4l7-7 5 5"/><path d="M14.5 5.5l4-4"/></svg>',
+    viz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 16l4-6 4 3 4-7"/></svg>',
+    dash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+    analysis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
+    story: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    sql: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>',
+    bi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a10 10 0 1 0 10 10h-10z"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>',
+    py: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C8 2 8 5 8 5v3h4M12 2c4 0 4 3 4 3v3"/><path d="M12 22c4 0 4-3 4-3v-3h-4m0 6c-4 0-4-3-4-3v-3"/></svg>',
+    stats: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="14" width="3" height="4"/></svg>'
+  };
+
+  const skills = [
+    {name:'Microsoft Excel', icon:'excel', level:85, learning:false},
+    {name:'Data Cleaning', icon:'clean', level:78, learning:false},
+    {name:'Data Visualization', icon:'viz', level:75, learning:false},
+    {name:'Dashboard Design', icon:'dash', level:72, learning:false},
+    {name:'Data Analysis', icon:'analysis', level:70, learning:false},
+    {name:'Data Storytelling', icon:'story', level:68, learning:false},
+    {name:'SQL', icon:'sql', level:40, learning:true},
+    {name:'Power BI', icon:'bi', level:35, learning:true},
+    {name:'Python', icon:'py', level:30, learning:true},
+    {name:'Statistics', icon:'stats', level:38, learning:true},
+  ];
+
+  const skillsGrid = document.getElementById('skillsGrid');
+  skills.forEach(s => {
+    const el = document.createElement('div');
+    el.className = 'tile skill-tile';
+    el.innerHTML = `
+      <div class="skill-tile-top">
+        <div class="skill-icon">${ICONS[s.icon]}</div>
+        ${s.learning ? '<span class="badge-learning">Learning</span>' : ''}
+      </div>
+      <div class="skill-name">${s.name}</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill ${s.learning?'learning':''}" data-pct="${s.level}"></div></div>
+    `;
+    skillsGrid.appendChild(el);
+  });
+
+  /* ---------- DATA: projects ---------- */
+  const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>';
+  const GH = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.93.85.09-.66.34-1.12.62-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5.01 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.81-4.58 5.06.36.32.68.95.68 1.92 0 1.39-.01 2.51-.01 2.85 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>';
+  const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>';
+
+  const projects = [
+    {
+      title:'Sales Dashboard — South America 2022',
+      desc:'An interactive Excel dashboard analyzing 2022 regional sales performance, built with PivotTables, slicers, and KPI cards to support quick, visual decision-making.',
+      tags:['Excel','PivotTables','Dashboard Design'],
+      status:'done',
+      statusLabel:'Completed',
+      hasGithub:true
+    },
+    {
+      title:'Customer Satisfaction Dashboard',
+      desc:'A dashboard tracking customer satisfaction scores across touchpoints, designed to surface trends and flag at-risk segments at a glance.',
+      tags:['Excel','Data Visualization','KPIs'],
+      status:'done',
+      statusLabel:'Completed',
+      hasGithub:true
+    },
+    {
+      title:'Data Cleaning Project',
+      desc:'A structured cleaning workflow on a raw, inconsistent dataset — handling duplicates, missing values, and formatting errors to produce analysis-ready data.',
+      tags:['Excel','Data Cleaning','QA'],
+      status:'done',
+      statusLabel:'Completed',
+      hasGithub:true
+    },
+    {
+      title:'SQL Analytics Project',
+      desc:'A planned project applying SQL queries — joins, aggregations, window functions — to extract business insights from a relational dataset.',
+      tags:['SQL','Analytics'],
+      status:'progress',
+      statusLabel:'In Progress',
+      hasGithub:false
+    },
+    {
+      title:'Power BI Dashboard Project',
+      desc:'A planned interactive Power BI dashboard with DAX measures and drill-down visuals, translating the same dashboard thinking from Excel into a BI tool.',
+      tags:['Power BI','DAX','Data Modeling'],
+      status:'planned',
+      statusLabel:'Planned',
+      hasGithub:false
+    },
+  ];
+
+  const statusClass = {done:'status-done', progress:'status-progress', planned:'status-planned'};
+
+  const projectsGrid = document.getElementById('projectsGrid');
+  projects.forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'tile project-card';
+    el.innerHTML = `
+      <div class="project-shot">
+        <div class="grid-bg"></div>
+        <span class="project-status ${statusClass[p.status]}">${p.statusLabel}</span>
+        <div class="ph-label">${PIN}<span>Screenshot placeholder</span></div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">${p.title}</div>
+        <div class="project-desc">${p.desc}</div>
+        <div class="project-tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+        <div class="project-links">
+          ${p.hasGithub
+            ? `<a href="#" onclick="return false;" title="Add your GitHub repo link"> ${GH} Code</a>`
+            : `<span class="disabled">${GH} Code (coming soon)</span>`}
+          <a href="#" onclick="return false;" title="Add a live link or write-up">${ARROW} Details</a>
+        </div>
+      </div>
+    `;
+    projectsGrid.appendChild(el);
+  });
+
+  /* ---------- DATA: learning journey ---------- */
+  const journey = [
+    {name:'Excel', desc:'Core tool — dashboards, PivotTables, formulas, data cleaning', pct:85, icon:'01'},
+    {name:'Data Analytics', desc:'Structuring analysis, drawing insight, communicating findings', pct:65, icon:'02'},
+    {name:'SQL', desc:'Querying, joins, aggregation — actively learning', pct:40, icon:'03'},
+    {name:'Power BI', desc:'Interactive dashboards, DAX, data modeling — actively learning', pct:35, icon:'04'},
+    {name:'Python', desc:'Data manipulation with pandas, early fundamentals', pct:30, icon:'05'},
+  ];
+
+  const trackList = document.getElementById('trackList');
+  journey.forEach((j, i) => {
+    const el = document.createElement('div');
+    el.className = 'track-item' + (j.pct >= 60 ? ' active' : '');
+    el.innerHTML = `
+      <div class="track-node">${j.icon}</div>
+      <div class="track-card">
+        <div>
+          <div class="track-card-name">${j.name}</div>
+          <div class="track-card-desc">${j.desc}</div>
+        </div>
+        <div class="track-pct-wrap">
+          <div class="track-track"><div class="track-fill" data-pct="${j.pct}"></div></div>
+          <div class="track-num">${j.pct}%</div>
+        </div>
+      </div>
+    `;
+    trackList.appendChild(el);
+  });
+
+  /* ---------- hero sparkline ---------- */
+  (function(){
+    const vals = [22,28,24,34,30,40,38,46,42,52,48,58];
+    const w = 300, h = 54, max = Math.max(...vals), min = Math.min(...vals);
+    const pts = vals.map((v,i) => {
+      const x = (i/(vals.length-1)) * w;
+      const y = h - ((v-min)/(max-min)) * (h-8) - 4;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    document.getElementById('sparkLine').setAttribute('points', pts.join(' '));
+    const fillPts = ['0,' + h, ...pts, w + ',' + h];
+    document.getElementById('sparkFill').setAttribute('points', fillPts.join(' '));
+  })();
+
+  /* hero mini bar charts */
+  function fillBars(id, vals){
+    const wrap = document.getElementById(id);
+    vals.forEach((v,i) => {
+      const bar = document.createElement('i');
+      bar.style.height = v + '%';
+      bar.style.animationDelay = (i*0.06) + 's';
+      wrap.appendChild(bar);
+    });
+  }
+  fillBars('barsA', [40,55,48,70,62,80,74,90]);
+  fillBars('barsB', [60,72,66,80,75,88,82,94]);
+
+  /* ---------- animate width-based bars when visible ---------- */
+  function activateFills(root){
+    root.querySelectorAll('[data-pct]').forEach(el => {
+      const pct = el.getAttribute('data-pct');
+      requestAnimationFrame(() => { el.style.width = pct + '%'; });
+    });
+  }
+
+  /* ---------- scroll reveal ---------- */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        activateFills(entry.target);
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.18, rootMargin:'0px 0px -40px 0px'});
+  revealEls.forEach(el => io.observe(el));
+
+  /* hero dash bars fill immediately on load (above the fold) */
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.dash [data-pct]').forEach(el => {
+      const pct = el.getAttribute('data-pct');
+      setTimeout(() => { el.style.width = pct + '%'; }, 200);
+    });
+  });
+
+  /* ---------- copy email ---------- */
+  const copyBtn = document.getElementById('copyEmailBtn');
+  const copyLabel = document.getElementById('copyLabel');
+  const emailAddr = document.getElementById('emailText').textContent.trim();
+  copyBtn.addEventListener('click', async () => {
+    try{
+      await navigator.clipboard.writeText(emailAddr);
+      copyLabel.textContent = 'Copied!';
+      setTimeout(() => copyLabel.textContent = 'Copy email', 1800);
+    }catch(e){
+      window.location.href = 'mailto:' + emailAddr;
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
